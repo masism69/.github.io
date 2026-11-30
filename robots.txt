@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://masism69.github.io/.github.io/sitemap2.xml
 Sitemap: https://masism69.github.io/.github.io/sitemap.xml
