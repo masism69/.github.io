@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ヨザ自動車 ヒアリングシート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f7; --paper:#ffffff; --ink:#16202e; --muted:#5b6b7f; --line:#d9e1ea; --line-strong:#b9c7d6;
+  --navy:#0e2f52; --blue:#145da0; --blue-light:#eaf2f9; --blue-mid:#d6e6f3; --accent:#e67e22;
+  --blank:#fbfcfe;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d131a; --paper:#151f2b; --ink:#eef3f8; --muted:#9db0c4; --line:#2a3a4d; --line-strong:#3b506a; --navy:#0a223c; --blue:#5aa0d8; --blue-light:#1a2e44; --blue-mid:#233a54; --blank:#121c28; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+
+/* Header */
+.doc-head{background:var(--navy);color:#fff;border-radius:16px;padding:28px 26px 24px;position:relative;overflow:hidden}
+.doc-head::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.doc-head .for{font-size:13px;letter-spacing:.12em;font-weight:700;opacity:.85}
+.doc-head h1{font-family:"Noto Serif JP",serif;font-size:32px;line-height:1.25;margin:8px 0 6px;font-weight:700}
+.doc-head .sub{font-size:15px;opacity:.92;margin:0;max-width:620px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.meta-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px;font-size:14.5px;color:var(--muted)}
+.intro strong{color:var(--ink)}
+.fill-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:600px){.fill-head{grid-template-columns:1fr}.doc-head h1{font-size:26px}.doc-head{padding:22px 18px}}
+.fill-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fill-box label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block}
+.fill-line{border-bottom:1.5px solid var(--line-strong);height:30px;margin-top:2px}
+
+/* TOC */
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.toc h2{font-size:13px;letter-spacing:.1em;margin:0 0 10px;color:var(--muted)}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+@media(max-width:600px){.toc ol{grid-template-columns:1fr}}
+.toc a{text-decoration:none;color:var(--ink);font-size:14px;display:flex;gap:10px;padding:8px 6px;border-radius:8px;min-height:36px;align-items:center}
+.toc a:hover{background:var(--blue-light)}
+.toc b{color:var(--blue);font-size:13px;min-width:18px}
+
+/* Sections */
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 22px 10px;margin-top:18px}
+@media(max-width:600px){section{padding:20px 16px 6px}}
+.sec-head{display:flex;gap:14px;align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:6px}
+.sec-num{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.sec-head h2{margin:0;font-size:20px;line-height:1.35}
+.sec-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.badge{display:inline-block;font-size:11.5px;background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-mid);padding:2px 8px;border-radius:999px;font-weight:700;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+.q{padding:16px 0 14px;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.q-label{font-weight:700;font-size:15.5px;display:flex;gap:8px}
+.q-label .no{color:var(--blue);font-weight:900}
+.q-hint{font-size:13px;color:var(--muted);margin:4px 0 0 0}
+.note{font-size:12.5px;color:var(--muted);background:var(--blue-light);display:inline-block;padding:2px 8px;border-radius:6px;margin-top:6px}
+.lines{margin-top:10px;background:var(--blank);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lines i{display:block;height:28px;border-bottom:1px solid var(--line)}
+.lines i:last-child{border-bottom:none}
+.lines.short i{height:28px}
+.choices{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}
+.choices span{display:inline-flex;gap:7px;align-items:center;padding:6px 4px;min-height:36px}
+.box{width:18px;height:18px;border:1.8px solid var(--line-strong);border-radius:4px;flex:0 0 18px;background:#fff}
+@media(prefers-color-scheme:dark){.box{background:transparent}}
+.rank-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.rank-table th,.rank-table td{border:1px solid var(--line);padding:10px;text-align:left}
+.rank-table th{background:var(--blue-light);font-weight:700}
+.rank-table td.rank{width:90px;text-align:center;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.inline-fill{display:flex;align-items:flex-end;gap:8px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.inline-fill .blank{flex:1;min-width:120px;border-bottom:1.5px solid var(--line-strong);height:28px}
+.footer-note{background:var(--navy);color:#fff;border-radius:14px;padding:20px 22px;margin-top:18px}
+.footer-note h3{margin:0 0 6px;font-size:16px}
+.footer-note p{margin:0;font-size:13.5px;opacity:.9}
+.sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:600px){.sign{grid-template-columns:1fr}}
+.print-hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:16px}
+@media print{
+  body{background:#fff} .wrap{max-width:none;padding:0} section,.intro,.toc{break-inside:avoid;border-color:#ccc}
+  .doc-head{background:#0e2f52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div class="for">株式会社ヨザ自動車 様</div>
+    <h1>ホームページ制作<br>ヒアリングシート</h1>
+    <p class="sub">新しいホームページに何を載せ、誰に届けるかを決めるためのシートです。分かる範囲でご記入ください。分からない項目は空欄のままで結構です。</p>
+    <div class="meta-row">
+      <span class="meta-pill">目安時間：20〜30分</span>
+      <span class="meta-pill">全9部構成</span>
+      <span class="meta-pill">印刷して手書き ／ 画面を見ながら聞き取り、どちらでも可</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <strong>ご記入にあたって</strong>　金額など答えにくい項目には「答えられる範囲で結構です」と添えています。正確な数字でなく、だいたいの傾向で構いません。ここでいただいた内容は、ページの構成・見出し・写真選びにそのまま反映します。
+  </div>
+
+  <div class="fill-head">
+    <div class="fill-box"><label>貴社名・ご担当者名</label><div class="fill-line"></div></div>
+    <div class="fill-box"><label>ご記入日</label><div class="fill-line"></div></div>
+  </div>
+
+  <nav class="toc" aria-label="目次">
+    <h2>目次 — 全9部</h2>
+    <ol>
+      <li><a href="#s1"><b>1</b> お客様像</a></li>
+      <li><a href="#s2"><b>2</b> ページの目的と優先順位</a></li>
+      <li><a href="#s3"><b>3</b> これまでの集客</a></li>
+      <li><a href="#s4"><b>4</b> いまのホームページ</a></li>
+      <li><a href="#s5"><b>5</b> 予約・決済の希望運用</a></li>
+      <li><a href="#s6"><b>6</b> 売り上げの傾向と受け入れキャパ</a></li>
+      <li><a href="#s7"><b>7</b> お客様の記録とリピーター</a></li>
+      <li><a href="#s8"><b>8</b> 強み・競合・載せる内容</a></li>
+      <li><a href="#s9"><b>9</b> 制作の進め方</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-head"><div class="sec-num">1</div><div><h2>お客様像</h2><p>どんな方が来ていて、どんな方に来てほしいか。ページの言葉と写真を決める土台です。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">1-1</span> 主なお客様について教えてください</div><p class="q-hint">年代、性別、ご家族構成、お仕事など、思い浮かぶ範囲で。</p><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">1-2</span> お客様のお住まいのエリアはどこが多いですか</div><p class="q-hint">名護市内／北部一円／中南部 など。よく来る市町村名もあれば。</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">1-3</span> どんなきっかけ・お悩みで来店されることが多いですか</div><p class="q-hint">例）車検が近い、異音がする、初めての車がほしい、保険を見直したい など</p><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">1-4</span> 今後、もっと増やしたいお客様はどんな方ですか</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">1-5</span> お客様からよく言われる言葉・相談を教えてください</div><p class="q-hint">実際の言葉に近いほど、ページの見出しに活かせます。</p><div class="lines"><i></i><i></i></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-head"><div class="sec-num">2</div><div><h2>ページの目的と優先順位</h2><p>全部を同じ力で載せると、どれも伝わりません。伸ばしたい順番を決めます。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">2-1</span> 伸ばしたい事業に優先順位（1〜5）をつけてください</div>
+      <table class="rank-table"><tr><th>事業</th><th style="width:90px">順位</th><th>ひとこと（狙い・現状）</th></tr>
+      <tr><td>車の購入（新車・中古車）</td><td class="rank">　</td><td></td></tr>
+      <tr><td>リース</td><td class="rank">　</td><td></td></tr>
+      <tr><td>車検・点検</td><td class="rank">　</td><td></td></tr>
+      <tr><td>修理・鈑金</td><td class="rank">　</td><td></td></tr>
+      <tr><td>保険</td><td class="rank">　</td><td></td></tr></table>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">2-2</span> このページで一番達成したいことは何ですか</div>
+      <div class="choices"><span><span class="box"></span>新規のお客様を増やす</span><span><span class="box"></span>リピーターの再来店</span><span><span class="box"></span>電話・予約を増やす</span><span><span class="box"></span>店の信頼感を高める</span><span><span class="box"></span>採用</span><span><span class="box"></span>その他</span></div>
+      <div class="lines"><i></i></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">2-3</span> 「うまくいった」と感じる目安があれば教えてください</div><p class="q-hint">例）月に問い合わせが○件増える、車検の予約が埋まる など</p><div class="lines"><i></i><i></i></div></div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-head"><div class="sec-num">3</div><div><h2>これまでの集客</h2><p>これまで効いていた方法を、ホームページでも無駄にしないために伺います。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">3-1</span> チラシはどのように出してきましたか</div><p class="q-hint">頻度、部数、配るエリア、載せていた内容（車検・セールなど）。</p><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">3-2</span> チラシの予算</div><p class="q-hint">1回あたり／月あたりの目安で結構です。</p><span class="note">答えられる範囲で結構です</span><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">3-3</span> チラシの反応はどうでしたか</div><div class="choices"><span><span class="box"></span>良かった</span><span><span class="box"></span>普通</span><span><span class="box"></span>あまりなかった</span></div><div class="lines"><i></i></div></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">3-4</span> チラシ以外の集客で、やってきたことはありますか</div>
+      <div class="choices"><span><span class="box"></span>ご紹介・口コミ</span><span><span class="box"></span>看板</span><span><span class="box"></span>Googleマップ</span><span><span class="box"></span>Instagram等のSNS</span><span><span class="box"></span>ポータルサイト</span><span><span class="box"></span>その他</span></div>
+      <div class="lines"><i></i><i></i></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">3-5</span> 効果があった方法／なかった方法があれば</div><div class="lines"><i></i><i></i></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-head"><div class="sec-num">4</div><div><h2>いまのホームページ</h2><p>今のページの良い所は残し、困っている所を新しいページで解消します。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">4-1</span> これまでホームページにかけてきた費用</div><p class="q-hint">制作時の費用、月々の管理費など。</p><span class="note">答えられる範囲で結構です</span><div class="lines"><i></i><i></i></div></div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">4-2</span> 制作・運用はどちらの会社ですか</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">4-3</span> 更新はどのくらいの頻度でしたか</div><div class="lines"><i></i></div></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">4-4</span> 今のページで気に入っている点／不満な点</div><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">4-5</span> 今のページからの問い合わせは、月にどのくらいありますか</div><p class="q-hint">だいたいの感覚で結構です。</p><div class="lines"><i></i></div></div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-head"><div class="sec-num">5</div><div><h2>予約・決済の希望運用</h2><p>ページから申し込んだ後、店側で無理なく回せる形を一緒に決めます。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">5-1</span> 予約・問い合わせは、どの方法を中心にしたいですか</div>
+      <div class="choices"><span><span class="box"></span>電話</span><span><span class="box"></span>申込フォーム</span><span><span class="box"></span>LINE</span><span><span class="box"></span>メール</span><span><span class="box"></span>来店</span></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">5-2</span> 日時の決め方は、どうしたいですか</div><p class="q-hint">例）「今週中／来週中」など大まかに選んでもらい、こちらから具体日時を提示する形 など</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">5-3</span> 見積もりは、どこまでオンラインで出したいですか</div>
+      <div class="choices"><span><span class="box"></span>概算まで出したい</span><span><span class="box"></span>来店・現車確認後に提示</span><span><span class="box"></span>項目を選ぶと合計が見える形にしたい</span></div>
+      <div class="lines"><i></i></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">5-4</span> お支払い方法について教えてください</div>
+      <div class="choices"><span><span class="box"></span>現金</span><span><span class="box"></span>クレジットカード</span><span><span class="box"></span>ローン</span><span><span class="box"></span>リース</span><span><span class="box"></span>オンライン決済を入れたい</span><span><span class="box"></span>検討中</span></div>
+      <div class="lines"><i></i></div>
+    </div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">5-5</span> 代車の有無・台数</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">5-6</span> 営業時間・定休日（掲載用）</div><div class="lines"><i></i></div></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sec-head"><div class="sec-num">6</div><div><h2>売り上げの傾向と受け入れキャパ <span class="badge">答えられる範囲で結構です</span></h2><p>金額は伺いません。傾向と「あとどれくらい受けられるか」だけ教えてください。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">6-1</span> ここ数年の売り上げの傾向はいかがですか</div>
+      <div class="choices"><span><span class="box"></span>伸びている</span><span><span class="box"></span>横ばい</span><span><span class="box"></span>やや落ちている</span><span><span class="box"></span>波が大きい</span></div>
+      <p class="q-hint">事業別に違いがあれば（例：車検は安定、販売は波がある）</p><div class="lines"><i></i><i></i></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">6-2</span> 忙しい時期と、比較的空いている時期</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">6-3</span> あとどれくらいのお客様を受け入れられますか</div><p class="q-hint">「これ以上増えると回らない」ラインも含めて。ページで強く打ち出す量を調整します。</p>
+      <div class="inline-fill"><span>車検・点検： 1か月にあと</span><span class="blank"></span><span>台ほど</span></div>
+      <div class="inline-fill"><span>修理・鈑金： 1か月にあと</span><span class="blank"></span><span>台ほど</span></div>
+      <div class="inline-fill"><span>販売・リース： 1か月にあと</span><span class="blank"></span><span>件ほど</span></div>
+    </div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">6-4</span> スタッフ数・整備士の人数</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">6-5</span> ピット（作業スペース）の数</div><div class="lines"><i></i></div></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <div class="sec-head"><div class="sec-num">7</div><div><h2>お客様の記録とリピーター</h2><p>長く続いている関係は、店の信頼を伝える一番の材料になります。</p></div></div>
+
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">7-1</span> 一番遠くから来るお客様</div><p class="q-hint">市町村名で結構です。</p><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">7-2</span> 一番近くのお客様</div><p class="q-hint">徒歩圏内、同じ地区 など。</p><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">7-3</span> 一番古いお客様はいつ頃からですか</div><p class="q-hint">「創業当時から」「○年以上」など。</p><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">7-4</span> リピーターの方の最高回数</div><p class="q-hint">車検○回、来店○回など、思い当たる範囲で。</p><div class="lines"><i></i></div></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">7-5</span> 新規とリピーターの比率は、だいたいどのくらいですか</div>
+      <div class="inline-fill"><span>新規</span><span class="blank" style="max-width:90px"></span><span>： リピーター</span><span class="blank" style="max-width:90px"></span></div>
+      <span class="note">答えられる範囲で結構です。感覚値で構いません</span>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">7-6</span> リピーターの方が戻ってくる理由は何だと思いますか</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">7-7</span> お客様情報は、どのように管理していますか</div>
+      <div class="choices"><span><span class="box"></span>紙の台帳</span><span><span class="box"></span>パソコンの表計算</span><span><span class="box"></span>専用システム</span><span><span class="box"></span>特に決まっていない</span></div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <div class="sec-head"><div class="sec-num">8</div><div><h2>強み・競合・載せる内容</h2><p>他店ではなくヨザ自動車を選ぶ理由を、言葉にします。</p></div></div>
+
+    <div class="q"><div class="q-label"><span class="no">8-1</span> 店の強みを、3つ挙げるとすれば何ですか</div><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">8-2</span> 資格・指定・認定などがあれば教えてください</div><p class="q-hint">例）JA共済指定工場、認証工場、各種メーカー取扱い など</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">8-3</span> 意識している競合店はありますか</div><p class="q-hint">店名でなく「近くのディーラー」「大型チェーン」などでも結構です。</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">8-4</span> その競合と比べて、負けない所・違う所</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">8-5</span> 絶対に載せたくない表現・写真はありますか</div><p class="q-hint">価格の出し方、人物写真、特定の言い回しなど。</p><div class="lines"><i></i><i></i></div></div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">8-6</span> お客様の声・事例の掲載は可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>匿名なら可能</span><span><span class="box"></span>不可</span><span><span class="box"></span>要相談</span></div></div>
+      <div class="q"><div class="q-label"><span class="no">8-7</span> 使いたい写真・素材はありますか</div><div class="choices"><span><span class="box"></span>ある</span><span><span class="box"></span>ない</span><span><span class="box"></span>これから撮る</span></div></div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <div class="sec-head"><div class="sec-num">9</div><div><h2>制作の進め方</h2><p>公開後に困らないよう、運用の担当と進め方を確認します。</p></div></div>
+
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">9-1</span> 店舗・スタッフの撮影は可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>店舗のみ</span><span><span class="box"></span>不可</span></div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-2</span> 取材・追加の聞き取りは可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>電話なら可能</span><span><span class="box"></span>このシートのみ</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="q"><div class="q-label"><span class="no">9-3</span> 原稿・デザインの確認担当の方</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-4</span> 公開希望の時期</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-5</span> 公開後の更新は誰がしますか</div><div class="choices"><span><span class="box"></span>店側で更新したい</span><span><span class="box"></span>制作側に任せたい</span><span><span class="box"></span>未定</span></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-6</span> 問い合わせ対応の担当の方</div><div class="lines"><i></i></div></div>
+    </div>
+    <div class="q"><div class="q-label"><span class="no">9-7</span> その他、ご要望・ご不安があればご自由にどうぞ</div><div class="lines"><i></i><i></i><i></i></div></div>
+  </section>
+
+  <div class="footer-note">
+    <h3>ご記入ありがとうございました</h3>
+    <p>いただいた内容をもとに、ページの構成案を作成いたします。空欄の項目は、打ち合わせの際に口頭で伺いますので、そのままでお渡しください。</p>
+    <div class="sign">
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">受領日</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご担当者名</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご連絡先</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
+    </div>
+  </div>
+
+  <p class="print-hint">株式会社ヨザ自動車 様向け ／ ホームページ制作ヒアリングシート — このページは印刷して手書きでもご利用いただけます</p>
+</div>
+</body>
+</html>
