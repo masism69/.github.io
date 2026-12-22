@@ -89,10 +89,47 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
   body{background:#fff} .wrap{max-width:none;padding:0} section,.intro,.toc{break-inside:avoid;border-color:#ccc}
   .doc-head{background:#0e2f52 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Editable fields */
+.toolbar{position:sticky;top:10px;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px;box-shadow:0 4px 18px rgba(14,47,82,.08)}
+.toolbar .save-status{font-size:13px;color:var(--muted)}
+.toolbar .actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:active{transform:translateY(1px)}
+input.field-single,input.field-single-box,input.field-inline,input.rank-input,input.cell-input,textarea.field-multi{font:inherit;color:var(--ink);background:var(--blank)}
+input.field-single{width:100%;border:none;border-bottom:1.5px solid var(--line-strong);border-radius:0;padding:6px 2px;min-height:40px;margin-top:2px}
+input.field-single-box{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;margin-top:10px}
+textarea.field-multi{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.75;resize:vertical}
+input.field-inline{flex:1;min-width:100px;border:none;border-bottom:1.5px solid var(--line-strong);border-radius:0;padding:4px 4px;min-height:36px;text-align:center}
+input.rank-input{width:100%;border:none;text-align:center;padding:4px;min-height:36px}
+input.cell-input{width:100%;border:none;padding:4px;min-height:36px;background:transparent}
+.rank-table td{padding:6px 8px}
+.choices label.choice{display:inline-flex;gap:8px;align-items:center;padding:8px 6px;min-height:44px;cursor:pointer;font-size:14px}
+.choices input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--blue);margin:0;cursor:pointer}
+.fill-box input.field-single{margin-top:2px}
+.footer-note input.field-single{border-bottom-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.footer-note input.field-single::placeholder{color:rgba(255,255,255,.5)}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.bottom-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media print{
+  .toolbar,.bottom-actions,.no-print{display:none !important}
+  textarea.field-multi{overflow:hidden;resize:none}
+  input,textarea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="toolbar no-print">
+    <span class="save-status" id="saveStatus">入力すると、この端末のブラウザに自動で保存されます</span>
+    <span class="actions">
+      <button type="button" class="btn" id="clearBtn">入力を消す</button>
+      <button type="button" class="btn btn-primary" data-print>印刷 ／ PDFで保存</button>
+    </span>
+  </div>
+
 
   <header class="doc-head">
     <div class="for">株式会社ヨザ自動車 様</div>
@@ -101,7 +138,7 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
     <div class="meta-row">
       <span class="meta-pill">目安時間：20〜30分</span>
       <span class="meta-pill">全9部構成</span>
-      <span class="meta-pill">印刷して手書き ／ 画面を見ながら聞き取り、どちらでも可</span>
+      <span class="meta-pill">そのまま入力できます ／ 印刷して手書きも可</span>
     </div>
   </header>
 
@@ -110,8 +147,8 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
   </div>
 
   <div class="fill-head">
-    <div class="fill-box"><label>貴社名・ご担当者名</label><div class="fill-line"></div></div>
-    <div class="fill-box"><label>ご記入日</label><div class="fill-line"></div></div>
+    <div class="fill-box"><label>貴社名・ご担当者名</label><input type="text" class="field-single" data-save autocomplete="off"></div>
+    <div class="fill-box"><label>ご記入日</label><input type="text" class="field-single" data-save autocomplete="off"></div>
   </div>
 
   <nav class="toc" aria-label="目次">
@@ -133,11 +170,11 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
   <section id="s1">
     <div class="sec-head"><div class="sec-num">1</div><div><h2>お客様像</h2><p>どんな方が来ていて、どんな方に来てほしいか。ページの言葉と写真を決める土台です。</p></div></div>
 
-    <div class="q"><div class="q-label"><span class="no">1-1</span> 主なお客様について教えてください</div><p class="q-hint">年代、性別、ご家族構成、お仕事など、思い浮かぶ範囲で。</p><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">1-2</span> お客様のお住まいのエリアはどこが多いですか</div><p class="q-hint">名護市内／北部一円／中南部 など。よく来る市町村名もあれば。</p><div class="lines"><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">1-3</span> どんなきっかけ・お悩みで来店されることが多いですか</div><p class="q-hint">例）車検が近い、異音がする、初めての車がほしい、保険を見直したい など</p><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">1-4</span> 今後、もっと増やしたいお客様はどんな方ですか</div><div class="lines"><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">1-5</span> お客様からよく言われる言葉・相談を教えてください</div><p class="q-hint">実際の言葉に近いほど、ページの見出しに活かせます。</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">1-1</span> 主なお客様について教えてください</div><p class="q-hint">年代、性別、ご家族構成、お仕事など、思い浮かぶ範囲で。</p><textarea class="field-multi" rows="4" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">1-2</span> お客様のお住まいのエリアはどこが多いですか</div><p class="q-hint">名護市内／北部一円／中南部 など。よく来る市町村名もあれば。</p><textarea class="field-multi" rows="3" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">1-3</span> どんなきっかけ・お悩みで来店されることが多いですか</div><p class="q-hint">例）車検が近い、異音がする、初めての車がほしい、保険を見直したい など</p><textarea class="field-multi" rows="4" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">1-4</span> 今後、もっと増やしたいお客様はどんな方ですか</div><textarea class="field-multi" rows="3" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">1-5</span> お客様からよく言われる言葉・相談を教えてください</div><p class="q-hint">実際の言葉に近いほど、ページの見出しに活かせます。</p><textarea class="field-multi" rows="3" data-save></textarea></div>
   </section>
 
   <!-- 2 -->
@@ -146,46 +183,46 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
 
     <div class="q"><div class="q-label"><span class="no">2-1</span> 伸ばしたい事業に優先順位（1〜5）をつけてください</div>
       <table class="rank-table"><tr><th>事業</th><th style="width:90px">順位</th><th>ひとこと（狙い・現状）</th></tr>
-      <tr><td>車の購入（新車・中古車）</td><td class="rank">　</td><td></td></tr>
-      <tr><td>リース</td><td class="rank">　</td><td></td></tr>
-      <tr><td>車検・点検</td><td class="rank">　</td><td></td></tr>
-      <tr><td>修理・鈑金</td><td class="rank">　</td><td></td></tr>
-      <tr><td>保険</td><td class="rank">　</td><td></td></tr></table>
+      <tr><td>車の購入（新車・中古車）</td><td class="rank"><input type="text" inputmode="numeric" class="rank-input" data-save autocomplete="off" aria-label="順位"></td><td><input type="text" class="cell-input" data-save autocomplete="off" aria-label="ひとこと"></td></tr>
+      <tr><td>リース</td><td class="rank"><input type="text" inputmode="numeric" class="rank-input" data-save autocomplete="off" aria-label="順位"></td><td><input type="text" class="cell-input" data-save autocomplete="off" aria-label="ひとこと"></td></tr>
+      <tr><td>車検・点検</td><td class="rank"><input type="text" inputmode="numeric" class="rank-input" data-save autocomplete="off" aria-label="順位"></td><td><input type="text" class="cell-input" data-save autocomplete="off" aria-label="ひとこと"></td></tr>
+      <tr><td>修理・鈑金</td><td class="rank"><input type="text" inputmode="numeric" class="rank-input" data-save autocomplete="off" aria-label="順位"></td><td><input type="text" class="cell-input" data-save autocomplete="off" aria-label="ひとこと"></td></tr>
+      <tr><td>保険</td><td class="rank"><input type="text" inputmode="numeric" class="rank-input" data-save autocomplete="off" aria-label="順位"></td><td><input type="text" class="cell-input" data-save autocomplete="off" aria-label="ひとこと"></td></tr></table>
     </div>
     <div class="q"><div class="q-label"><span class="no">2-2</span> このページで一番達成したいことは何ですか</div>
-      <div class="choices"><span><span class="box"></span>新規のお客様を増やす</span><span><span class="box"></span>リピーターの再来店</span><span><span class="box"></span>電話・予約を増やす</span><span><span class="box"></span>店の信頼感を高める</span><span><span class="box"></span>採用</span><span><span class="box"></span>その他</span></div>
-      <div class="lines"><i></i></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>新規のお客様を増やす</label><label class="choice"><input type="checkbox" data-save>リピーターの再来店</label><label class="choice"><input type="checkbox" data-save>電話・予約を増やす</label><label class="choice"><input type="checkbox" data-save>店の信頼感を高める</label><label class="choice"><input type="checkbox" data-save>採用</label><label class="choice"><input type="checkbox" data-save>その他</label></div>
+      <input type="text" class="field-single-box" data-save autocomplete="off">
     </div>
-    <div class="q"><div class="q-label"><span class="no">2-3</span> 「うまくいった」と感じる目安があれば教えてください</div><p class="q-hint">例）月に問い合わせが○件増える、車検の予約が埋まる など</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">2-3</span> 「うまくいった」と感じる目安があれば教えてください</div><p class="q-hint">例）月に問い合わせが○件増える、車検の予約が埋まる など</p><textarea class="field-multi" rows="3" data-save></textarea></div>
   </section>
 
   <!-- 3 -->
   <section id="s3">
     <div class="sec-head"><div class="sec-num">3</div><div><h2>これまでの集客</h2><p>これまで効いていた方法を、ホームページでも無駄にしないために伺います。</p></div></div>
 
-    <div class="q"><div class="q-label"><span class="no">3-1</span> チラシはどのように出してきましたか</div><p class="q-hint">頻度、部数、配るエリア、載せていた内容（車検・セールなど）。</p><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">3-1</span> チラシはどのように出してきましたか</div><p class="q-hint">頻度、部数、配るエリア、載せていた内容（車検・セールなど）。</p><textarea class="field-multi" rows="4" data-save></textarea></div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">3-2</span> チラシの予算</div><p class="q-hint">1回あたり／月あたりの目安で結構です。</p><span class="note">答えられる範囲で結構です</span><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">3-3</span> チラシの反応はどうでしたか</div><div class="choices"><span><span class="box"></span>良かった</span><span><span class="box"></span>普通</span><span><span class="box"></span>あまりなかった</span></div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">3-2</span> チラシの予算</div><p class="q-hint">1回あたり／月あたりの目安で結構です。</p><span class="note">答えられる範囲で結構です</span><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">3-3</span> チラシの反応はどうでしたか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>良かった</label><label class="choice"><input type="checkbox" data-save>普通</label><label class="choice"><input type="checkbox" data-save>あまりなかった</label></div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
     <div class="q"><div class="q-label"><span class="no">3-4</span> チラシ以外の集客で、やってきたことはありますか</div>
-      <div class="choices"><span><span class="box"></span>ご紹介・口コミ</span><span><span class="box"></span>看板</span><span><span class="box"></span>Googleマップ</span><span><span class="box"></span>Instagram等のSNS</span><span><span class="box"></span>ポータルサイト</span><span><span class="box"></span>その他</span></div>
-      <div class="lines"><i></i><i></i></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>ご紹介・口コミ</label><label class="choice"><input type="checkbox" data-save>看板</label><label class="choice"><input type="checkbox" data-save>Googleマップ</label><label class="choice"><input type="checkbox" data-save>Instagram等のSNS</label><label class="choice"><input type="checkbox" data-save>ポータルサイト</label><label class="choice"><input type="checkbox" data-save>その他</label></div>
+      <textarea class="field-multi" rows="3" data-save></textarea>
     </div>
-    <div class="q"><div class="q-label"><span class="no">3-5</span> 効果があった方法／なかった方法があれば</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">3-5</span> 効果があった方法／なかった方法があれば</div><textarea class="field-multi" rows="3" data-save></textarea></div>
   </section>
 
   <!-- 4 -->
   <section id="s4">
     <div class="sec-head"><div class="sec-num">4</div><div><h2>いまのホームページ</h2><p>今のページの良い所は残し、困っている所を新しいページで解消します。</p></div></div>
 
-    <div class="q"><div class="q-label"><span class="no">4-1</span> これまでホームページにかけてきた費用</div><p class="q-hint">制作時の費用、月々の管理費など。</p><span class="note">答えられる範囲で結構です</span><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">4-1</span> これまでホームページにかけてきた費用</div><p class="q-hint">制作時の費用、月々の管理費など。</p><span class="note">答えられる範囲で結構です</span><textarea class="field-multi" rows="3" data-save></textarea></div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">4-2</span> 制作・運用はどちらの会社ですか</div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">4-3</span> 更新はどのくらいの頻度でしたか</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">4-2</span> 制作・運用はどちらの会社ですか</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">4-3</span> 更新はどのくらいの頻度でしたか</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
-    <div class="q"><div class="q-label"><span class="no">4-4</span> 今のページで気に入っている点／不満な点</div><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">4-5</span> 今のページからの問い合わせは、月にどのくらいありますか</div><p class="q-hint">だいたいの感覚で結構です。</p><div class="lines"><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">4-4</span> 今のページで気に入っている点／不満な点</div><textarea class="field-multi" rows="4" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">4-5</span> 今のページからの問い合わせは、月にどのくらいありますか</div><p class="q-hint">だいたいの感覚で結構です。</p><input type="text" class="field-single-box" data-save autocomplete="off"></div>
   </section>
 
   <!-- 5 -->
@@ -193,20 +230,20 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
     <div class="sec-head"><div class="sec-num">5</div><div><h2>予約・決済の希望運用</h2><p>ページから申し込んだ後、店側で無理なく回せる形を一緒に決めます。</p></div></div>
 
     <div class="q"><div class="q-label"><span class="no">5-1</span> 予約・問い合わせは、どの方法を中心にしたいですか</div>
-      <div class="choices"><span><span class="box"></span>電話</span><span><span class="box"></span>申込フォーム</span><span><span class="box"></span>LINE</span><span><span class="box"></span>メール</span><span><span class="box"></span>来店</span></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>電話</label><label class="choice"><input type="checkbox" data-save>申込フォーム</label><label class="choice"><input type="checkbox" data-save>LINE</label><label class="choice"><input type="checkbox" data-save>メール</label><label class="choice"><input type="checkbox" data-save>来店</label></div>
     </div>
-    <div class="q"><div class="q-label"><span class="no">5-2</span> 日時の決め方は、どうしたいですか</div><p class="q-hint">例）「今週中／来週中」など大まかに選んでもらい、こちらから具体日時を提示する形 など</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">5-2</span> 日時の決め方は、どうしたいですか</div><p class="q-hint">例）「今週中／来週中」など大まかに選んでもらい、こちらから具体日時を提示する形 など</p><textarea class="field-multi" rows="3" data-save></textarea></div>
     <div class="q"><div class="q-label"><span class="no">5-3</span> 見積もりは、どこまでオンラインで出したいですか</div>
-      <div class="choices"><span><span class="box"></span>概算まで出したい</span><span><span class="box"></span>来店・現車確認後に提示</span><span><span class="box"></span>項目を選ぶと合計が見える形にしたい</span></div>
-      <div class="lines"><i></i></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>概算まで出したい</label><label class="choice"><input type="checkbox" data-save>来店・現車確認後に提示</label><label class="choice"><input type="checkbox" data-save>項目を選ぶと合計が見える形にしたい</label></div>
+      <input type="text" class="field-single-box" data-save autocomplete="off">
     </div>
     <div class="q"><div class="q-label"><span class="no">5-4</span> お支払い方法について教えてください</div>
-      <div class="choices"><span><span class="box"></span>現金</span><span><span class="box"></span>クレジットカード</span><span><span class="box"></span>ローン</span><span><span class="box"></span>リース</span><span><span class="box"></span>オンライン決済を入れたい</span><span><span class="box"></span>検討中</span></div>
-      <div class="lines"><i></i></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>現金</label><label class="choice"><input type="checkbox" data-save>クレジットカード</label><label class="choice"><input type="checkbox" data-save>ローン</label><label class="choice"><input type="checkbox" data-save>リース</label><label class="choice"><input type="checkbox" data-save>オンライン決済を入れたい</label><label class="choice"><input type="checkbox" data-save>検討中</label></div>
+      <input type="text" class="field-single-box" data-save autocomplete="off">
     </div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">5-5</span> 代車の有無・台数</div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">5-6</span> 営業時間・定休日（掲載用）</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">5-5</span> 代車の有無・台数</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">5-6</span> 営業時間・定休日（掲載用）</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
   </section>
 
@@ -215,18 +252,18 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
     <div class="sec-head"><div class="sec-num">6</div><div><h2>売り上げの傾向と受け入れキャパ <span class="badge">答えられる範囲で結構です</span></h2><p>金額は伺いません。傾向と「あとどれくらい受けられるか」だけ教えてください。</p></div></div>
 
     <div class="q"><div class="q-label"><span class="no">6-1</span> ここ数年の売り上げの傾向はいかがですか</div>
-      <div class="choices"><span><span class="box"></span>伸びている</span><span><span class="box"></span>横ばい</span><span><span class="box"></span>やや落ちている</span><span><span class="box"></span>波が大きい</span></div>
-      <p class="q-hint">事業別に違いがあれば（例：車検は安定、販売は波がある）</p><div class="lines"><i></i><i></i></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>伸びている</label><label class="choice"><input type="checkbox" data-save>横ばい</label><label class="choice"><input type="checkbox" data-save>やや落ちている</label><label class="choice"><input type="checkbox" data-save>波が大きい</label></div>
+      <p class="q-hint">事業別に違いがあれば（例：車検は安定、販売は波がある）</p><textarea class="field-multi" rows="3" data-save></textarea>
     </div>
-    <div class="q"><div class="q-label"><span class="no">6-2</span> 忙しい時期と、比較的空いている時期</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">6-2</span> 忙しい時期と、比較的空いている時期</div><textarea class="field-multi" rows="3" data-save></textarea></div>
     <div class="q"><div class="q-label"><span class="no">6-3</span> あとどれくらいのお客様を受け入れられますか</div><p class="q-hint">「これ以上増えると回らない」ラインも含めて。ページで強く打ち出す量を調整します。</p>
-      <div class="inline-fill"><span>車検・点検： 1か月にあと</span><span class="blank"></span><span>台ほど</span></div>
-      <div class="inline-fill"><span>修理・鈑金： 1か月にあと</span><span class="blank"></span><span>台ほど</span></div>
-      <div class="inline-fill"><span>販売・リース： 1か月にあと</span><span class="blank"></span><span>件ほど</span></div>
+      <div class="inline-fill"><span>車検・点検： 1か月にあと</span><input type="text" class="field-inline" data-save autocomplete="off"><span>台ほど</span></div>
+      <div class="inline-fill"><span>修理・鈑金： 1か月にあと</span><input type="text" class="field-inline" data-save autocomplete="off"><span>台ほど</span></div>
+      <div class="inline-fill"><span>販売・リース： 1か月にあと</span><input type="text" class="field-inline" data-save autocomplete="off"><span>件ほど</span></div>
     </div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">6-4</span> スタッフ数・整備士の人数</div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">6-5</span> ピット（作業スペース）の数</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">6-4</span> スタッフ数・整備士の人数</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">6-5</span> ピット（作業スペース）の数</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
   </section>
 
@@ -235,18 +272,18 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
     <div class="sec-head"><div class="sec-num">7</div><div><h2>お客様の記録とリピーター</h2><p>長く続いている関係は、店の信頼を伝える一番の材料になります。</p></div></div>
 
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">7-1</span> 一番遠くから来るお客様</div><p class="q-hint">市町村名で結構です。</p><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">7-2</span> 一番近くのお客様</div><p class="q-hint">徒歩圏内、同じ地区 など。</p><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">7-3</span> 一番古いお客様はいつ頃からですか</div><p class="q-hint">「創業当時から」「○年以上」など。</p><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">7-4</span> リピーターの方の最高回数</div><p class="q-hint">車検○回、来店○回など、思い当たる範囲で。</p><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">7-1</span> 一番遠くから来るお客様</div><p class="q-hint">市町村名で結構です。</p><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">7-2</span> 一番近くのお客様</div><p class="q-hint">徒歩圏内、同じ地区 など。</p><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">7-3</span> 一番古いお客様はいつ頃からですか</div><p class="q-hint">「創業当時から」「○年以上」など。</p><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">7-4</span> リピーターの方の最高回数</div><p class="q-hint">車検○回、来店○回など、思い当たる範囲で。</p><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
     <div class="q"><div class="q-label"><span class="no">7-5</span> 新規とリピーターの比率は、だいたいどのくらいですか</div>
-      <div class="inline-fill"><span>新規</span><span class="blank" style="max-width:90px"></span><span>： リピーター</span><span class="blank" style="max-width:90px"></span></div>
+      <div class="inline-fill"><span>新規</span><input type="text" class="field-inline" data-save autocomplete="off" style="max-width:90px"><span>： リピーター</span><input type="text" class="field-inline" data-save autocomplete="off" style="max-width:90px"></div>
       <span class="note">答えられる範囲で結構です。感覚値で構いません</span>
     </div>
-    <div class="q"><div class="q-label"><span class="no">7-6</span> リピーターの方が戻ってくる理由は何だと思いますか</div><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">7-6</span> リピーターの方が戻ってくる理由は何だと思いますか</div><textarea class="field-multi" rows="3" data-save></textarea></div>
     <div class="q"><div class="q-label"><span class="no">7-7</span> お客様情報は、どのように管理していますか</div>
-      <div class="choices"><span><span class="box"></span>紙の台帳</span><span><span class="box"></span>パソコンの表計算</span><span><span class="box"></span>専用システム</span><span><span class="box"></span>特に決まっていない</span></div>
+      <div class="choices"><label class="choice"><input type="checkbox" data-save>紙の台帳</label><label class="choice"><input type="checkbox" data-save>パソコンの表計算</label><label class="choice"><input type="checkbox" data-save>専用システム</label><label class="choice"><input type="checkbox" data-save>特に決まっていない</label></div>
     </div>
   </section>
 
@@ -254,14 +291,14 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
   <section id="s8">
     <div class="sec-head"><div class="sec-num">8</div><div><h2>強み・競合・載せる内容</h2><p>他店ではなくヨザ自動車を選ぶ理由を、言葉にします。</p></div></div>
 
-    <div class="q"><div class="q-label"><span class="no">8-1</span> 店の強みを、3つ挙げるとすれば何ですか</div><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">8-2</span> 資格・指定・認定などがあれば教えてください</div><p class="q-hint">例）JA共済指定工場、認証工場、各種メーカー取扱い など</p><div class="lines"><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">8-3</span> 意識している競合店はありますか</div><p class="q-hint">店名でなく「近くのディーラー」「大型チェーン」などでも結構です。</p><div class="lines"><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">8-4</span> その競合と比べて、負けない所・違う所</div><div class="lines"><i></i><i></i></div></div>
-    <div class="q"><div class="q-label"><span class="no">8-5</span> 絶対に載せたくない表現・写真はありますか</div><p class="q-hint">価格の出し方、人物写真、特定の言い回しなど。</p><div class="lines"><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">8-1</span> 店の強みを、3つ挙げるとすれば何ですか</div><textarea class="field-multi" rows="4" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">8-2</span> 資格・指定・認定などがあれば教えてください</div><p class="q-hint">例）JA共済指定工場、認証工場、各種メーカー取扱い など</p><textarea class="field-multi" rows="3" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">8-3</span> 意識している競合店はありますか</div><p class="q-hint">店名でなく「近くのディーラー」「大型チェーン」などでも結構です。</p><textarea class="field-multi" rows="3" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">8-4</span> その競合と比べて、負けない所・違う所</div><textarea class="field-multi" rows="3" data-save></textarea></div>
+    <div class="q"><div class="q-label"><span class="no">8-5</span> 絶対に載せたくない表現・写真はありますか</div><p class="q-hint">価格の出し方、人物写真、特定の言い回しなど。</p><textarea class="field-multi" rows="3" data-save></textarea></div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">8-6</span> お客様の声・事例の掲載は可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>匿名なら可能</span><span><span class="box"></span>不可</span><span><span class="box"></span>要相談</span></div></div>
-      <div class="q"><div class="q-label"><span class="no">8-7</span> 使いたい写真・素材はありますか</div><div class="choices"><span><span class="box"></span>ある</span><span><span class="box"></span>ない</span><span><span class="box"></span>これから撮る</span></div></div>
+      <div class="q"><div class="q-label"><span class="no">8-6</span> お客様の声・事例の掲載は可能ですか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>可能</label><label class="choice"><input type="checkbox" data-save>匿名なら可能</label><label class="choice"><input type="checkbox" data-save>不可</label><label class="choice"><input type="checkbox" data-save>要相談</label></div></div>
+      <div class="q"><div class="q-label"><span class="no">8-7</span> 使いたい写真・素材はありますか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>ある</label><label class="choice"><input type="checkbox" data-save>ない</label><label class="choice"><input type="checkbox" data-save>これから撮る</label></div></div>
     </div>
   </section>
 
@@ -270,29 +307,79 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:16px;
     <div class="sec-head"><div class="sec-num">9</div><div><h2>制作の進め方</h2><p>公開後に困らないよう、運用の担当と進め方を確認します。</p></div></div>
 
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">9-1</span> 店舗・スタッフの撮影は可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>店舗のみ</span><span><span class="box"></span>不可</span></div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">9-2</span> 取材・追加の聞き取りは可能ですか</div><div class="choices"><span><span class="box"></span>可能</span><span><span class="box"></span>電話なら可能</span><span><span class="box"></span>このシートのみ</span></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-1</span> 店舗・スタッフの撮影は可能ですか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>可能</label><label class="choice"><input type="checkbox" data-save>店舗のみ</label><label class="choice"><input type="checkbox" data-save>不可</label></div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">9-2</span> 取材・追加の聞き取りは可能ですか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>可能</label><label class="choice"><input type="checkbox" data-save>電話なら可能</label><label class="choice"><input type="checkbox" data-save>このシートのみ</label></div></div>
     </div>
     <div class="grid2">
-      <div class="q"><div class="q-label"><span class="no">9-3</span> 原稿・デザインの確認担当の方</div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">9-4</span> 公開希望の時期</div><div class="lines"><i></i></div></div>
-      <div class="q"><div class="q-label"><span class="no">9-5</span> 公開後の更新は誰がしますか</div><div class="choices"><span><span class="box"></span>店側で更新したい</span><span><span class="box"></span>制作側に任せたい</span><span><span class="box"></span>未定</span></div></div>
-      <div class="q"><div class="q-label"><span class="no">9-6</span> 問い合わせ対応の担当の方</div><div class="lines"><i></i></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-3</span> 原稿・デザインの確認担当の方</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">9-4</span> 公開希望の時期</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
+      <div class="q"><div class="q-label"><span class="no">9-5</span> 公開後の更新は誰がしますか</div><div class="choices"><label class="choice"><input type="checkbox" data-save>店側で更新したい</label><label class="choice"><input type="checkbox" data-save>制作側に任せたい</label><label class="choice"><input type="checkbox" data-save>未定</label></div></div>
+      <div class="q"><div class="q-label"><span class="no">9-6</span> 問い合わせ対応の担当の方</div><input type="text" class="field-single-box" data-save autocomplete="off"></div>
     </div>
-    <div class="q"><div class="q-label"><span class="no">9-7</span> その他、ご要望・ご不安があればご自由にどうぞ</div><div class="lines"><i></i><i></i><i></i></div></div>
+    <div class="q"><div class="q-label"><span class="no">9-7</span> その他、ご要望・ご不安があればご自由にどうぞ</div><textarea class="field-multi" rows="4" data-save></textarea></div>
   </section>
 
   <div class="footer-note">
     <h3>ご記入ありがとうございました</h3>
     <p>いただいた内容をもとに、ページの構成案を作成いたします。空欄の項目は、打ち合わせの際に口頭で伺いますので、そのままでお渡しください。</p>
     <div class="sign">
-      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">受領日</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
-      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご担当者名</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
-      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご連絡先</label><div class="fill-line" style="border-color:rgba(255,255,255,.4)"></div></div>
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">受領日</label><input type="text" class="field-single" data-save autocomplete="off"></div>
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご担当者名</label><input type="text" class="field-single" data-save autocomplete="off"></div>
+      <div class="fill-box" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)"><label style="color:rgba(255,255,255,.75)">ご連絡先</label><input type="text" class="field-single" data-save autocomplete="off"></div>
     </div>
   </div>
 
-  <p class="print-hint">株式会社ヨザ自動車 様向け ／ ホームページ制作ヒアリングシート — このページは印刷して手書きでもご利用いただけます</p>
+  <div class="bottom-actions no-print"><button type="button" class="btn btn-primary" data-print>入力した内容を印刷 ／ PDFで保存</button></div>
+  <p class="print-hint">株式会社ヨザ自動車 様向け ／ ホームページ制作ヒアリングシート — 印刷ボタンが反応しない時は、ブラウザのメニューから印刷をお選びください。印刷して手書きでもご利用いただけます</p>
 </div>
+
+<script>
+(function(){
+  var KEY = "yoza-hearing-sheet-v1";
+  var fields = Array.prototype.slice.call(document.querySelectorAll("[data-save]"));
+  var status = document.getElementById("saveStatus");
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    fields.forEach(function(el, i){
+      var v = saved["f" + i];
+      if (v === undefined || v === null) return;
+      if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+    });
+  } catch(e) {}
+  var timer = null;
+  function save(){
+    var data = {};
+    fields.forEach(function(el, i){ data["f" + i] = (el.type === "checkbox") ? el.checked : el.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); if (status) status.textContent = "保存しました（この端末のブラウザ内）"; }
+    catch(e) { if (status) status.textContent = "このブラウザでは保存できませんでした"; }
+  }
+  fields.forEach(function(el){
+    el.addEventListener("input", function(){ if (status) status.textContent = "保存中…"; clearTimeout(timer); timer = setTimeout(save, 300); });
+    el.addEventListener("change", save);
+  });
+  function doPrint(){
+    document.querySelectorAll("textarea.field-multi").forEach(function(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; });
+    setTimeout(function(){ window.print(); }, 50);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-print]"), function(b){ b.addEventListener("click", doPrint); });
+  window.addEventListener("beforeprint", function(){
+    document.querySelectorAll("textarea.field-multi").forEach(function(t){ t.style.height = (t.scrollHeight + 4) + "px"; });
+  });
+  window.addEventListener("afterprint", function(){
+    document.querySelectorAll("textarea.field-multi").forEach(function(t){ t.style.height = ""; });
+  });
+  var clearBtn = document.getElementById("clearBtn");
+  if (clearBtn) {
+    var armed = false;
+    clearBtn.addEventListener("click", function(){
+      if (!armed) { armed = true; clearBtn.textContent = "本当に全部消しますか？（もう一度押すと消えます）"; setTimeout(function(){ armed = false; clearBtn.textContent = "入力を消す"; }, 4000); return; }
+      fields.forEach(function(el){ if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+      try { localStorage.removeItem(KEY); } catch(e) {}
+      armed = false; clearBtn.textContent = "入力を消す";
+      if (status) status.textContent = "入力を消しました";
+    });
+  }
+})();
+</script>
 </body>
 </html>
